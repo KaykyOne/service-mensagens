@@ -3,6 +3,7 @@ dist
 # Keep environment variables out of version control
 .env
 data.db
+storage
 auth_info
 
 /logs/app.log
@@ -14,3 +15,5 @@ auth_info
 logs.log
 
 /dist
+
+deploy.config.json

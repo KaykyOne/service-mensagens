@@ -41,3 +41,34 @@ model Message {
   status        statusMessage @default(PENDING)
   forAt         DateTime      @default(now())
 }
+
+model EmailTemplate {
+  id        String         @id @default(cuid())
+  name      String         @unique
+  subject   String
+  html      String
+  text      String?
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+  messages  EmailMessage[]
+}
+
+model EmailMessage {
+  id                String        @id @default(cuid())
+  to                String
+  subject           String
+  html              String
+  text              String?
+  variables         String?
+  status            statusMessage @default(PENDING)
+  forAt             DateTime      @default(now())
+  providerMessageId String?
+  error             String?
+  createdAt         DateTime      @default(now())
+  updatedAt         DateTime      @updatedAt
+  templateId        String?
+  template          EmailTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)
+
+  @@index([status, forAt])
+  @@index([templateId])
+}

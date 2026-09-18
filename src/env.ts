@@ -4,6 +4,8 @@ import z from 'zod';
 const EnvSchema = z.object({
     DATABASE_URL: z.string().url(),
     SECRET_KEY: z.string().min(32),
+    RESEND_API_KEY: z.string().min(1).optional(),
+    EMAIL_FROM: z.string().min(1).optional(),
     EMAIL_HOST: z.string().optional(),
     EMAIL_PORT: z.string().optional(),
     EMAIL_USER: z.string().optional(),
@@ -20,6 +22,8 @@ const env = {
     DATABASE_URL: process.env.DATABASE_URL,
     SECRET_KEY: process.env.SECRET_KEY,
 
+    RESEND_API_KEY: process.env.RESEND_API_KEY,
+    EMAIL_FROM: process.env.EMAIL_FROM,
     EMAIL_HOST: process.env.EMAIL_HOST,
     EMAIL_PORT: process.env.EMAIL_PORT,
     EMAIL_USER: process.env.EMAIL_USER,

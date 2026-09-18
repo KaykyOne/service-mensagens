@@ -131,6 +131,32 @@ exports.Prisma.MessageScalarFieldEnum = {
   forAt: 'forAt'
 };
 
+exports.Prisma.EmailTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  subject: 'subject',
+  html: 'html',
+  text: 'text',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.EmailMessageScalarFieldEnum = {
+  id: 'id',
+  to: 'to',
+  subject: 'subject',
+  html: 'html',
+  text: 'text',
+  variables: 'variables',
+  status: 'status',
+  forAt: 'forAt',
+  providerMessageId: 'providerMessageId',
+  error: 'error',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  templateId: 'templateId'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -154,7 +180,9 @@ exports.statusMessage = exports.$Enums.statusMessage = {
 };
 
 exports.Prisma.ModelName = {
-  Message: 'Message'
+  Message: 'Message',
+  EmailTemplate: 'EmailTemplate',
+  EmailMessage: 'EmailMessage'
 };
 
 /**

@@ -1,0 +1,13 @@
+node_modules
+dist
+.git
+.env
+sessions
+auth_info
+storage
+logs
+*.log
+
+tests
+*.md
+deploy.config*.json

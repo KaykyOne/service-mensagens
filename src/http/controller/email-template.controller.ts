@@ -1,0 +1,8 @@
+import type { Request, Response } from "express";
+import { emailTemplateCreateSchema, emailTemplateUpdateSchema } from "../../schemas/email.js";
+import { createEmailTemplate, deleteEmailTemplate, getEmailTemplate, listEmailTemplates, updateEmailTemplate } from "../services/email-template.service.js";
+export async function create(req: Request, res: Response) { const parsed = emailTemplateCreateSchema.safeParse(req.body); if (!parsed.success) return res.status(400).json({ message: "Dados inválidos.", error: parsed.error.flatten() }); try { return res.status(201).json(await createEmailTemplate(parsed.data)); } catch (error) { return res.status(409).json({ message: error instanceof Error ? error.message : "Não foi possível criar o template." }); } }
+export async function list(_req: Request, res: Response) { return res.json(await listEmailTemplates()); }
+export async function get(req: Request, res: Response) { const template = await getEmailTemplate(String(req.params.id)); return template ? res.json(template) : res.status(404).json({ message: "Template não encontrado." }); }
+export async function update(req: Request, res: Response) { const parsed = emailTemplateUpdateSchema.safeParse(req.body); if (!parsed.success) return res.status(400).json({ message: "Dados inválidos.", error: parsed.error.flatten() }); try { return res.json(await updateEmailTemplate(String(req.params.id), parsed.data)); } catch { return res.status(404).json({ message: "Template não encontrado ou nome já está em uso." }); } }
+export async function remove(req: Request, res: Response) { try { await deleteEmailTemplate(String(req.params.id)); return res.status(204).send(); } catch { return res.status(404).json({ message: "Template não encontrado." }); } }

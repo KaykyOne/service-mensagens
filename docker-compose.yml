@@ -1,0 +1,17 @@
+services:
+  notification-service:
+    build: .
+    env_file: .env
+    environment:
+      # Absolute path: prisma migrate and the app resolve relative SQLite paths differently.
+      DATABASE_URL: file:/app/storage/data.db
+    ports:
+      - "${PORT:-3012}:${PORT:-3012}"
+    volumes:
+      - notification-data:/app/storage
+      - whatsapp-sessions:/app/sessions
+    restart: unless-stopped
+
+volumes:
+  notification-data:
+  whatsapp-sessions:

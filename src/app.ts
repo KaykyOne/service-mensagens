@@ -25,6 +25,11 @@ app.use(express.json());
 app.use(helmet());
 app.use(compression());
 
+// Health check publico: fica antes do middleware de auth para o deploy conseguir consultar.
+app.get("/health", (req, res) => {
+  res.status(200).json({ message: "Servidor rodando corretamente!" });
+});
+
 app.use("/", middleware);
 app.use("/", routes);
 

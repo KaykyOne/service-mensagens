@@ -103,6 +103,32 @@ exports.Prisma.MessageScalarFieldEnum = {
   forAt: 'forAt'
 };
 
+exports.Prisma.EmailTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  subject: 'subject',
+  html: 'html',
+  text: 'text',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+};
+
+exports.Prisma.EmailMessageScalarFieldEnum = {
+  id: 'id',
+  to: 'to',
+  subject: 'subject',
+  html: 'html',
+  text: 'text',
+  variables: 'variables',
+  status: 'status',
+  forAt: 'forAt',
+  providerMessageId: 'providerMessageId',
+  error: 'error',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt',
+  templateId: 'templateId'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -131,7 +157,9 @@ exports.statusMessage = exports.$Enums.statusMessage = {
 };
 
 exports.Prisma.ModelName = {
-  Message: 'Message'
+  Message: 'Message',
+  EmailTemplate: 'EmailTemplate',
+  EmailMessage: 'EmailMessage'
 };
 /**
  * Create the Client
@@ -181,13 +209,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"./generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = env(\"DATABASE_URL\")\n}\n\nenum typeMessage {\n  EMAIL\n  WHATSAPP\n  SMS\n}\n\nenum Status {\n  ACTIVE\n  INACTIVE\n}\n\nenum statusMessage {\n  PENDING\n  SENT\n  FAILED\n  SCHEDULED\n}\n\nmodel Message {\n  id            String        @id @default(cuid())\n  text          String\n  type          typeMessage\n  webhook       String?\n  webhookSent   Boolean       @default(false)\n  webhookSentAt DateTime?\n  createdAt     DateTime      @default(now())\n  phone         String\n  status        statusMessage @default(PENDING)\n  forAt         DateTime      @default(now())\n}\n",
-  "inlineSchemaHash": "36612cb3e3fb1f857ab998a791e07d79d32dbe1525b4224dc99aea2d71cb7ced",
+  "inlineSchema": "// This is your Prisma schema file,\n// learn more about it in the docs: https://pris.ly/d/prisma-schema\n\ngenerator client {\n  provider = \"prisma-client-js\"\n  output   = \"./generated/prisma\"\n}\n\ndatasource db {\n  provider = \"sqlite\"\n  url      = env(\"DATABASE_URL\")\n}\n\nenum typeMessage {\n  EMAIL\n  WHATSAPP\n  SMS\n}\n\nenum Status {\n  ACTIVE\n  INACTIVE\n}\n\nenum statusMessage {\n  PENDING\n  SENT\n  FAILED\n  SCHEDULED\n}\n\nmodel Message {\n  id            String        @id @default(cuid())\n  text          String\n  type          typeMessage\n  webhook       String?\n  webhookSent   Boolean       @default(false)\n  webhookSentAt DateTime?\n  createdAt     DateTime      @default(now())\n  phone         String\n  status        statusMessage @default(PENDING)\n  forAt         DateTime      @default(now())\n}\n\nmodel EmailTemplate {\n  id        String         @id @default(cuid())\n  name      String         @unique\n  subject   String\n  html      String\n  text      String?\n  createdAt DateTime       @default(now())\n  updatedAt DateTime       @updatedAt\n  messages  EmailMessage[]\n}\n\nmodel EmailMessage {\n  id                String         @id @default(cuid())\n  to                String\n  subject           String\n  html              String\n  text              String?\n  variables         String?\n  status            statusMessage  @default(PENDING)\n  forAt             DateTime       @default(now())\n  providerMessageId String?\n  error             String?\n  createdAt         DateTime       @default(now())\n  updatedAt         DateTime       @updatedAt\n  templateId        String?\n  template          EmailTemplate? @relation(fields: [templateId], references: [id], onDelete: SetNull)\n\n  @@index([status, forAt])\n  @@index([templateId])\n}\n",
+  "inlineSchemaHash": "684eb201da148149077005f867f29afe82c85169d7760b85574f925d3c12a839",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{\"Message\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"text\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"enum\",\"type\":\"typeMessage\"},{\"name\":\"webhook\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"webhookSent\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"webhookSentAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"statusMessage\"},{\"name\":\"forAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Message\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"text\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"enum\",\"type\":\"typeMessage\"},{\"name\":\"webhook\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"webhookSent\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"webhookSentAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"phone\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"statusMessage\"},{\"name\":\"forAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":null},\"EmailTemplate\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"subject\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"html\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"text\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"messages\",\"kind\":\"object\",\"type\":\"EmailMessage\",\"relationName\":\"EmailMessageToEmailTemplate\"}],\"dbName\":null},\"EmailMessage\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"to\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"subject\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"html\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"text\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"variables\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"statusMessage\"},{\"name\":\"forAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"providerMessageId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"error\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"createdAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updatedAt\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"templateId\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"template\",\"kind\":\"object\",\"type\":\"EmailTemplate\",\"relationName\":\"EmailMessageToEmailTemplate\"}],\"dbName\":null}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),
